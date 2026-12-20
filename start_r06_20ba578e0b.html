@@ -11,7 +11,7 @@ function cnt(B){var best={c:0,u:0},pre="aidetk_r06_"+B+"|";
       if(complete(v)){c++;if((v.__n||0)>(v.__s||0))u++;}});
     if(c>best.c)best={c:c,u:u};}}catch(e){}
   return best;}
-function complete(v){if(v.verdict==="reject")return !!v.reason&&(v.reason!=="other"||!!(v.note||"").trim());
+function complete(v){if(v.verdict==="reject")return v.tap==="junk"||(!!v.reason&&(v.reason!=="other"||!!(v.note||"").trim()));
   if(v.verdict!=="include")return false;var a=v.row_label;return a==="lc"||a==="not_lc";}
 function ticks(){try{return JSON.parse(localStorage.getItem("aidets_r06_"+TOK)||"{}")||{};}catch(e){return {};}}
 function render(){var t=ticks(),done=0,all=0;
